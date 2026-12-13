@@ -50,7 +50,7 @@ def test_chapter_numbers_skip_unnumbered_chapters(tmp_path):
     build = build_html(content)
     assert [(c.title, c.number) for c in build.chapters] == [("Intro", None), ("First", 1)]
     assert [s.title for s in build.chapters[1].sections] == ["One", "Two"]
-    assert '<span class="h-tag">1.2</span>' in build.html
+    assert '<span class="h-tag">1.2<i class="h-gap"> </i></span>' in build.html
 
 
 def test_contents_link_to_headings(tmp_path):

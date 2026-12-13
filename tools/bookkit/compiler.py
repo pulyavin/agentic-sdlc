@@ -277,7 +277,7 @@ class Compiler:
             self.section_count += 1
             self.first_paragraph = True      # every section opens with a sticker, not only the chapter
             anchor = f"{chapter.anchor}-s{self.section_count}" if chapter else f"s{self.section_count}"
-            tag = (f'<span class="h-tag">{chapter.number}.{self.section_count}</span>'
+            tag = (f'<span class="h-tag">{chapter.number}.{self.section_count}<i class="h-gap"> </i></span>'
                    if chapter and chapter.number else "")
             if chapter:
                 chapter.sections.append(Section(anchor, plain))

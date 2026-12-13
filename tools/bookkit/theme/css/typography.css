@@ -47,6 +47,10 @@ h2 .h-tag {                    /* section number on an arrow, echoing the page n
 }
 h3 { font-weight: 700; font-size: 15.1pt; padding-left: 3.2mm; border-left: 2.2mm solid var(--accent); }
 h4 { font-weight: 700; font-size: 12.3pt; }
+/* Spaces kept where a heading wraps and after its number tag: the PDF outline is built from the printed text,
+   and a space dropped at a line end would glue two words together in the bookmarks. */
+h1, h2, h3, h4 { white-space: pre-wrap; }
+h2 .h-gap { display: inline-block; width: 0; }   /* the space after the number: in the outline, not on the page */
 .chapter-title { font-weight: 900; font-size: 30pt; letter-spacing: -.02em; }
 p:has(> .lead-in) { margin-top: 2.4mm; }   /* air between a heading and the raised sticker */
 /* The first word of a chapter, as a sticker: heading type on an accent plate, a touch askew. */
